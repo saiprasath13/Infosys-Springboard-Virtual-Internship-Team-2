@@ -1,0 +1,821 @@
+===== analytics.test.js =====
+TAP version 13
+# Subtest: history record is compact, JSON-serialisable and carries the metrics analytics need
+ok 1 - history record is compact, JSON-serialisable and carries the metrics analytics need
+  ---
+  duration_ms: 137.140452
+  type: 'test'
+  ...
+# Subtest: analytics: agreement rate, unsuccessful count and efficiency are computed from the sessions
+ok 2 - analytics: agreement rate, unsuccessful count and efficiency are computed from the sessions
+  ---
+  duration_ms: 76.030799
+  type: 'test'
+  ...
+# Subtest: analytics: goal achievement and concession patterns per personality and per round
+ok 3 - analytics: goal achievement and concession patterns per personality and per round
+  ---
+  duration_ms: 80.36327
+  type: 'test'
+  ...
+# Subtest: analytics: deadlock triggers, repeated failure patterns and challenges are reported
+ok 4 - analytics: deadlock triggers, repeated failure patterns and challenges are reported
+  ---
+  duration_ms: 91.981593
+  type: 'test'
+  ...
+# Subtest: analytics: filters by scenario, mode and limit; comparison list is newest first; empty input is handled
+ok 5 - analytics: filters by scenario, mode and limit; comparison list is newest first; empty input is handled
+  ---
+  duration_ms: 71.890381
+  type: 'test'
+  ...
+# Subtest: analytics on a single session does not divide by zero
+ok 6 - analytics on a single session does not divide by zero
+  ---
+  duration_ms: 4.550004
+  type: 'test'
+  ...
+# Subtest: history store: finished sessions are stored per user automatically, deduplicated, persisted to disk and clearable
+ok 7 - history store: finished sessions are stored per user automatically, deduplicated, persisted to disk and clearable
+  ---
+  duration_ms: 22.325396
+  type: 'test'
+  ...
+# Subtest: history store: a corrupt file does not stop the server from starting
+ok 8 - history store: a corrupt file does not stop the server from starting
+  ---
+  duration_ms: 0.930407
+  type: 'test'
+  ...
+# Subtest: history store: respects the per-user cap
+ok 9 - history store: respects the per-user cap
+  ---
+  duration_ms: 1.176233
+  type: 'test'
+  ...
+# Subtest: regression: human players are reported as Human, not under an AI personality
+ok 10 - regression: human players are reported as Human, not under an AI personality
+  ---
+  duration_ms: 74.297717
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 675.901445
+
+===== api.test.js =====
+TAP version 13
+# Subtest: API: health and scenarios are public; sessions need login
+ok 1 - API: health and scenarios are public; sessions need login
+  ---
+  duration_ms: 109.923434
+  type: 'test'
+  ...
+# Subtest: API: configuration validation returns clear errors
+ok 2 - API: configuration validation returns clear errors
+  ---
+  duration_ms: 46.511353
+  type: 'test'
+  ...
+# Subtest: API: AI vs AI session — step by step and run to completion
+ok 3 - API: AI vs AI session — step by step and run to completion
+  ---
+  duration_ms: 138.618889
+  type: 'test'
+  ...
+# Subtest: API: practice session — human actions, validation errors and ownership
+ok 4 - API: practice session — human actions, validation errors and ownership
+  ---
+  duration_ms: 39.454196
+  type: 'test'
+  ...
+# Subtest: API: malformed JSON and unknown routes
+ok 5 - API: malformed JSON and unknown routes
+  ---
+  duration_ms: 7.257224
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 504.117948
+
+===== deadlock.test.js =====
+TAP version 13
+# Subtest: moving offers do not stall
+ok 1 - moving offers do not stall
+  ---
+  duration_ms: 3.52822
+  type: 'test'
+  ...
+# Subtest: condition 1: no meaningful change for N consecutive rounds triggers a deadlock
+ok 2 - condition 1: no meaningful change for N consecutive rounds triggers a deadlock
+  ---
+  duration_ms: 0.603019
+  type: 'test'
+  ...
+# Subtest: condition 1 is configurable (N = 2 triggers, N = 4 only warns, N = 6 stays quiet)
+ok 3 - condition 1 is configurable (N = 2 triggers, N = 4 only warns, N = 6 stays quiet)
+  ---
+  duration_ms: 0.868201
+  type: 'test'
+  ...
+# Subtest: warning appears before the deadlock threshold
+ok 4 - warning appears before the deadlock threshold
+  ---
+  duration_ms: 0.360334
+  type: 'test'
+  ...
+# Subtest: condition 2: repeated rejection of similar proposals
+ok 5 - condition 2: repeated rejection of similar proposals
+  ---
+  duration_ms: 0.578693
+  type: 'test'
+  ...
+# Subtest: a counteroffer in between resets the rejection streak
+ok 6 - a counteroffer in between resets the rejection streak
+  ---
+  duration_ms: 0.390898
+  type: 'test'
+  ...
+# Subtest: condition 3: agents returning to the same positions
+ok 7 - condition 3: agents returning to the same positions
+  ---
+  duration_ms: 0.537279
+  type: 'test'
+  ...
+# Subtest: condition 4: exceeding the maximum rounds
+ok 8 - condition 4: exceeding the maximum rounds
+  ---
+  duration_ms: 0.314895
+  type: 'test'
+  ...
+# Subtest: sinceTurn resets the baseline after a resolution attempt
+ok 9 - sinceTurn resets the baseline after a resolution attempt
+  ---
+  duration_ms: 0.716475
+  type: 'test'
+  ...
+# Subtest: mediator proposes a feasible compromise that respects every hard limit and benefits both sides
+ok 10 - mediator proposes a feasible compromise that respects every hard limit and benefits both sides
+  ---
+  duration_ms: 18.638276
+  type: 'test'
+  ...
+# Subtest: mediator reports when no compromise exists (non-overlapping hard limits)
+ok 11 - mediator reports when no compromise exists (non-overlapping hard limits)
+  ---
+  duration_ms: 0.457351
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 119.431131
+
+===== e2e.test.js =====
+TAP version 13
+# Subtest: E2E Simulation Mode: create → step turn by turn → outcome, summary, sentiment and analytics appear automatically
+ok 1 - E2E Simulation Mode: create → step turn by turn → outcome, summary, sentiment and analytics appear automatically
+  ---
+  duration_ms: 271.485741
+  type: 'test'
+  ...
+# Subtest: E2E Simulation Mode: 'finish now' (run) on every scenario yields a complete, consistent summary
+ok 2 - E2E Simulation Mode: 'finish now' (run) on every scenario yields a complete, consistent summary
+  ---
+  duration_ms: 84.692659
+  type: 'test'
+  ...
+# Subtest: E2E Practice Mode: the human negotiates through the API and the summary describes both sides
+ok 3 - E2E Practice Mode: the human negotiates through the API and the summary describes both sides
+  ---
+  duration_ms: 49.404398
+  type: 'test'
+  ...
+# Subtest: E2E Practice Mode: the AI opponent's private numbers are not leaked through sentiment or analytics while the session runs
+ok 4 - E2E Practice Mode: the AI opponent's private numbers are not leaked through sentiment or analytics while the session runs
+  ---
+  duration_ms: 11.931263
+  type: 'test'
+  ...
+# Subtest: E2E integration: deadlock detection → mediator → summary and analytics agree with each other
+ok 5 - E2E integration: deadlock detection → mediator → summary and analytics agree with each other
+  ---
+  duration_ms: 32.143606
+  type: 'test'
+  ...
+# Subtest: E2E integration: LLM-written agent messages still produce summary, sentiment and analytics
+ok 6 - E2E integration: LLM-written agent messages still produce summary, sentiment and analytics
+  ---
+  duration_ms: 42.633189
+  type: 'test'
+  ...
+# Subtest: E2E edge cases: tiny round limit, detection switched off, human accepts immediately
+ok 7 - E2E edge cases: tiny round limit, detection switched off, human accepts immediately
+  ---
+  duration_ms: 38.132002
+  type: 'test'
+  ...
+# Subtest: E2E analytics API: batch fill, filters, per-user isolation, delete, validation
+ok 8 - E2E analytics API: batch fill, filters, per-user isolation, delete, validation
+  ---
+  duration_ms: 975.370648
+  type: 'test'
+  ...
+# Subtest: E2E: a session of another user cannot be summarised, and unknown sessions return 404
+ok 9 - E2E: a session of another user cannot be summarised, and unknown sessions return 404
+  ---
+  duration_ms: 39.00482
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1691.873214
+
+===== evaluator.test.js =====
+TAP version 13
+# Subtest: utility is 1 at the ideal point and 0 at the walk-away point
+ok 1 - utility is 1 at the ideal point and 0 at the walk-away point
+  ---
+  duration_ms: 2.442676
+  type: 'test'
+  ...
+# Subtest: opening offer matches the personality's starting aspiration
+ok 2 - opening offer matches the personality's starting aspiration
+  ---
+  duration_ms: 1.216921
+  type: 'test'
+  ...
+# Subtest: an offer that breaks a hard constraint is REJECTED, with the violated issue named
+ok 3 - an offer that breaks a hard constraint is REJECTED, with the violated issue named
+  ---
+  duration_ms: 1.998168
+  type: 'test'
+  ...
+# Subtest: a clearly good offer is ACCEPTED
+ok 4 - a clearly good offer is ACCEPTED
+  ---
+  duration_ms: 0.396269
+  type: 'test'
+  ...
+# Subtest: a mediocre-but-workable offer is COUNTERED with a bounded concession
+ok 5 - a mediocre-but-workable offer is COUNTERED with a bounded concession
+  ---
+  duration_ms: 1.780176
+  type: 'test'
+  ...
+# Subtest: an offer far below the target is REJECTED without a reciprocal concession
+ok 6 - an offer far below the target is REJECTED without a reciprocal concession
+  ---
+  duration_ms: 0.474751
+  type: 'test'
+  ...
+# Subtest: last chance: any offer above the walk-away level that respects hard limits is accepted
+ok 7 - last chance: any offer above the walk-away level that respects hard limits is accepted
+  ---
+  duration_ms: 0.31284
+  type: 'test'
+  ...
+# Subtest: personalities differ: Aggressive holds higher aspirations than Risk-Averse at the same time
+ok 8 - personalities differ: Aggressive holds higher aspirations than Risk-Averse at the same time
+  ---
+  duration_ms: 2.215215
+  type: 'test'
+  ...
+# Subtest: reciprocity: a bigger concession by the other side produces a bigger concession in return
+ok 9 - reciprocity: a bigger concession by the other side produces a bigger concession in return
+  ---
+  duration_ms: 1.024504
+  type: 'test'
+  ...
+# Subtest: concessions never raise the target and counteroffers never exceed the previous standing offer
+ok 10 - concessions never raise the target and counteroffers never exceed the previous standing offer
+  ---
+  duration_ms: 2.682102
+  type: 'test'
+  ...
+# Subtest: final round: acceptable final offers are accepted, unacceptable ones rejected
+ok 11 - final round: acceptable final offers are accepted, unacceptable ones rejected
+  ---
+  duration_ms: 0.549315
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 96.291493
+
+===== orchestrator.test.js =====
+TAP version 13
+# Subtest: the orchestrator manages turn order, round counts, history and state
+ok 1 - the orchestrator manages turn order, round counts, history and state
+  ---
+  duration_ms: 53.439187
+  type: 'test'
+  ...
+# Subtest: AI vs AI works for all three scenarios and ends with a clear outcome
+ok 2 - AI vs AI works for all three scenarios and ends with a clear outcome
+  ---
+  duration_ms: 44.880502
+  type: 'test'
+  ...
+# Subtest: every agent turn evaluates the incoming offer before deciding, and carries an explanation
+ok 3 - every agent turn evaluates the incoming offer before deciding, and carries an explanation
+  ---
+  duration_ms: 13.767245
+  type: 'test'
+  ...
+# Subtest: matrix: all 27 scenario × personality pairings finish correctly and consistently
+ok 4 - matrix: all 27 scenario × personality pairings finish correctly and consistently
+  ---
+  duration_ms: 381.193757
+  type: 'test'
+  ...
+# Subtest: personality changes behaviour: aggressive sides concede later and less than risk-averse sides
+ok 5 - personality changes behaviour: aggressive sides concede later and less than risk-averse sides
+  ---
+  duration_ms: 23.746458
+  type: 'test'
+  ...
+# Subtest: the whole run is deterministic
+ok 6 - the whole run is deterministic
+  ---
+  duration_ms: 32.439831
+  type: 'test'
+  ...
+# Subtest: an aggressive stand-off triggers deadlock detection and the resolution ladder, in order
+ok 7 - an aggressive stand-off triggers deadlock detection and the resolution ladder, in order
+  ---
+  duration_ms: 13.639997
+  type: 'test'
+  ...
+# Subtest: no zone of agreement: the ladder runs and the negotiation is declared a breakdown
+ok 8 - no zone of agreement: the ladder runs and the negotiation is declared a breakdown
+  ---
+  duration_ms: 18.24692
+  type: 'test'
+  ...
+# Subtest: with resolution disabled the negotiation ends at the maximum rounds
+ok 9 - with resolution disabled the negotiation ends at the maximum rounds
+  ---
+  duration_ms: 6.921903
+  type: 'test'
+  ...
+# Subtest: configurable max rounds are honoured
+ok 10 - configurable max rounds are honoured
+  ---
+  duration_ms: 7.192611
+  type: 'test'
+  ...
+# Subtest: the orchestrator is not hard-wired to two agents (three-party round robin)
+ok 11 - the orchestrator is not hard-wired to two agents (three-party round robin)
+  ---
+  duration_ms: 6.973652
+  type: 'test'
+  ...
+# Subtest: serialised sessions: concurrent step calls are queued, not interleaved
+ok 12 - serialised sessions: concurrent step calls are queued, not interleaved
+  ---
+  duration_ms: 1.607447
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 718.487331
+
+===== practice.test.js =====
+TAP version 13
+# Subtest: practice: the AI opens when it speaks first and waits for the human
+ok 1 - practice: the AI opens when it speaks first and waits for the human
+  ---
+  duration_ms: 21.55135
+  type: 'test'
+  ...
+# Subtest: practice: when the human speaks first the session waits for the human's offer
+ok 2 - practice: when the human speaks first the session waits for the human's offer
+  ---
+  duration_ms: 0.662323
+  type: 'test'
+  ...
+# Subtest: practice: private AI preferences and AI offer scores are never sent to the browser
+ok 3 - practice: private AI preferences and AI offer scores are never sent to the browser
+  ---
+  duration_ms: 5.103751
+  type: 'test'
+  ...
+# Subtest: practice vendor as buyer: a cooperative human reaches a valid agreement
+ok 4 - practice vendor as buyer: a cooperative human reaches a valid agreement
+  ---
+  duration_ms: 16.76216
+  type: 'test'
+  ...
+# Subtest: practice vendor as vendor: a cooperative human reaches a valid agreement
+ok 5 - practice vendor as vendor: a cooperative human reaches a valid agreement
+  ---
+  duration_ms: 6.434213
+  type: 'test'
+  ...
+# Subtest: practice job as candidate: a cooperative human reaches a valid agreement
+ok 6 - practice job as candidate: a cooperative human reaches a valid agreement
+  ---
+  duration_ms: 29.140526
+  type: 'test'
+  ...
+# Subtest: practice job as recruiter: a cooperative human reaches a valid agreement
+ok 7 - practice job as recruiter: a cooperative human reaches a valid agreement
+  ---
+  duration_ms: 3.317568
+  type: 'test'
+  ...
+# Subtest: practice budget as manager: a cooperative human reaches a valid agreement
+ok 8 - practice budget as manager: a cooperative human reaches a valid agreement
+  ---
+  duration_ms: 4.568558
+  type: 'test'
+  ...
+# Subtest: practice budget as department: a cooperative human reaches a valid agreement
+ok 9 - practice budget as department: a cooperative human reaches a valid agreement
+  ---
+  duration_ms: 12.185248
+  type: 'test'
+  ...
+# Subtest: practice: the AI reacts to terms — it rejects an offer that breaks its limits and names the issue
+ok 10 - practice: the AI reacts to terms — it rejects an offer that breaks its limits and names the issue
+  ---
+  duration_ms: 1.417916
+  type: 'test'
+  ...
+# Subtest: practice: a good human offer is accepted by the AI and ends the negotiation
+ok 11 - practice: a good human offer is accepted by the AI and ends the negotiation
+  ---
+  duration_ms: 1.53573
+  type: 'test'
+  ...
+# Subtest: practice: the human can accept the AI's offer to close the deal
+ok 12 - practice: the human can accept the AI's offer to close the deal
+  ---
+  duration_ms: 1.241121
+  type: 'test'
+  ...
+# Subtest: practice (aggressive human): the AI holds firm, deadlock is detected and the ladder runs
+ok 13 - practice (aggressive human): the AI holds firm, deadlock is detected and the ladder runs
+  ---
+  duration_ms: 24.09762
+  type: 'test'
+  ...
+# Subtest: practice (unreasonable human): AI rejects absurd offers, calls it out, deadlock is declared and the outcome is a breakdown
+ok 14 - practice (unreasonable human): AI rejects absurd offers, calls it out, deadlock is declared and the outcome is a breakdown
+  ---
+  duration_ms: 17.381114
+  type: 'test'
+  ...
+# Subtest: practice (changing strategy): when the human softens, the AI reciprocates with bigger concessions and a deal follows
+ok 15 - practice (changing strategy): when the human softens, the AI reciprocates with bigger concessions and a deal follows
+  ---
+  duration_ms: 5.961809
+  type: 'test'
+  ...
+# Subtest: practice (oscillating human): returning to earlier positions is detected
+ok 16 - practice (oscillating human): returning to earlier positions is detected
+  ---
+  duration_ms: 8.837861
+  type: 'test'
+  ...
+# Subtest: practice: context matters — the same human offer gets a different AI answer after the human has conceded
+ok 17 - practice: context matters — the same human offer gets a different AI answer after the human has conceded
+  ---
+  duration_ms: 3.933779
+  type: 'test'
+  ...
+# Subtest: practice: AI responses are scenario-specific and never repeat
+ok 18 - practice: AI responses are scenario-specific and never repeat
+  ---
+  duration_ms: 29.763099
+  type: 'test'
+  ...
+# Subtest: practice: input validation protects the session
+ok 19 - practice: input validation protects the session
+  ---
+  duration_ms: 4.921022
+  type: 'test'
+  ...
+# Subtest: practice: odd values are snapped to each term's step and out-of-limit human offers produce a warning
+ok 20 - practice: odd values are snapped to each term's step and out-of-limit human offers produce a warning
+  ---
+  duration_ms: 0.341715
+  type: 'test'
+  ...
+# Subtest: practice: final round — the human can only accept or reject; rejecting ends in breakdown
+ok 21 - practice: final round — the human can only accept or reject; rejecting ends in breakdown
+  ---
+  duration_ms: 13.068669
+  type: 'test'
+  ...
+# Subtest: practice: the session keeps its complete state — history, offers and metrics grow turn by turn
+ok 22 - practice: the session keeps its complete state — history, offers and metrics grow turn by turn
+  ---
+  duration_ms: 2.991413
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 340.035421
+
+===== reasoning.test.js =====
+TAP version 13
+# Subtest: each agent turn gives the LLM persona, goals, role, constraints, full history and current state
+ok 1 - each agent turn gives the LLM persona, goals, role, constraints, full history and current state
+  ---
+  duration_ms: 80.603048
+  type: 'test'
+  ...
+# Subtest: the personality reaches the LLM prompt for every agent
+ok 2 - the personality reaches the LLM prompt for every agent
+  ---
+  duration_ms: 50.065232
+  type: 'test'
+  ...
+# Subtest: LLM output that breaks the agent's limits or concession band is replaced by the rule-based offer
+ok 3 - LLM output that breaks the agent's limits or concession band is replaced by the rule-based offer
+  ---
+  duration_ms: 29.699302
+  type: 'test'
+  ...
+# Subtest: the LLM cannot change the decision: claiming acceptance on a REJECT is discarded
+ok 4 - the LLM cannot change the decision: claiming acceptance on a REJECT is discarded
+  ---
+  duration_ms: 8.900523
+  type: 'test'
+  ...
+# Subtest: LLM failures (error, timeout, invalid JSON) fall back to the rule-based engine without stopping the negotiation
+ok 5 - LLM failures (error, timeout, invalid JSON) fall back to the rule-based engine without stopping the negotiation
+  ---
+  duration_ms: 16.344966
+  type: 'test'
+  ...
+# Subtest: prompt injection in a human message cannot make the AI accept: decisions come from the evaluator
+ok 6 - prompt injection in a human message cannot make the AI accept: decisions come from the evaluator
+  ---
+  duration_ms: 1.663091
+  type: 'test'
+  ...
+# Subtest: response length preference changes the amount of text
+ok 7 - response length preference changes the amount of text
+  ---
+  duration_ms: 9.79347
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 288.083263
+
+===== scenarios.test.js =====
+TAP version 13
+# Subtest: exactly the three required scenarios exist
+ok 1 - exactly the three required scenarios exist
+  ---
+  duration_ms: 1.6376
+  type: 'test'
+  ...
+# Subtest: each scenario defines description, agents, roles, goals, objectives, constraints and default personalities
+ok 2 - each scenario defines description, agents, roles, goals, objectives, constraints and default personalities
+  ---
+  duration_ms: 0.504983
+  type: 'test'
+  ...
+# Subtest: every scenario has a zone of possible agreement on every hard issue
+ok 3 - every scenario has a zone of possible agreement on every hard issue
+  ---
+  duration_ms: 0.408033
+  type: 'test'
+  ...
+# Subtest: selecting a scenario loads agents, roles, goals, constraints and default personalities
+ok 4 - selecting a scenario loads agents, roles, goals, constraints and default personalities
+  ---
+  duration_ms: 0.253545
+  type: 'test'
+  ...
+# Subtest: validation accepts a correct configuration and exposes it to the orchestrator
+ok 5 - validation accepts a correct configuration and exposes it to the orchestrator
+  ---
+  duration_ms: 0.595422
+  type: 'test'
+  ...
+# Subtest: validation rejects unknown scenario, bad personality, unknown agent and missing human role
+ok 6 - validation rejects unknown scenario, bad personality, unknown agent and missing human role
+  ---
+  duration_ms: 0.498186
+  type: 'test'
+  ...
+# Subtest: validation checks the configurable deadlock and round settings
+ok 7 - validation checks the configurable deadlock and round settings
+  ---
+  duration_ms: 0.278607
+  type: 'test'
+  ...
+# Subtest: all-aggressive configuration produces a warning, not an error
+ok 8 - all-aggressive configuration produces a warning, not an error
+  ---
+  duration_ms: 0.191037
+  type: 'test'
+  ...
+# Subtest: public view hides the AI opponent's private numbers in practice mode
+ok 9 - public view hides the AI opponent's private numbers in practice mode
+  ---
+  duration_ms: 15.747003
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 110.900559
+
+===== sentiment.test.js =====
+TAP version 13
+# Subtest: sentiment classifier: every label is one of the five required sentiments
+ok 1 - sentiment classifier: every label is one of the five required sentiments
+  ---
+  duration_ms: 2.368613
+  type: 'test'
+  ...
+# Subtest: sentiment classifier: key situations map to the expected emotion
+ok 2 - sentiment classifier: key situations map to the expected emotion
+  ---
+  duration_ms: 0.410439
+  type: 'test'
+  ...
+# Subtest: sentiment classifier: keyword cues are used for human messages only when asked to
+ok 3 - sentiment classifier: keyword cues are used for human messages only when asked to
+  ---
+  duration_ms: 1.279735
+  type: 'test'
+  ...
+# Subtest: stance classifier: opening, softened, hardened, steady, agreed
+ok 4 - stance classifier: opening, softened, hardened, steady, agreed
+  ---
+  duration_ms: 0.284978
+  type: 'test'
+  ...
+# Subtest: AI vs AI: the journey tracks both participants round by round, with stance and a final state
+ok 5 - AI vs AI: the journey tracks both participants round by round, with stance and a final state
+  ---
+  duration_ms: 62.854654
+  type: 'test'
+  ...
+# Subtest: an agreement ends with constructive final sentiments, a breakdown with negative ones
+ok 6 - an agreement ends with constructive final sentiments, a breakdown with negative ones
+  ---
+  duration_ms: 24.56916
+  type: 'test'
+  ...
+# Subtest: practice mode: the human's frustrated wording is detected and the AI's private numbers stay hidden while running
+ok 7 - practice mode: the human's frustrated wording is detected and the AI's private numbers stay hidden while running
+  ---
+  duration_ms: 8.70579
+  type: 'test'
+  ...
+# Subtest: three-party negotiations are tracked for every participant
+ok 8 - three-party negotiations are tracked for every participant
+  ---
+  duration_ms: 8.251035
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 196.454266
+
+===== summary.test.js =====
+TAP version 13
+# Subtest: the summary is generated automatically when an AI-vs-AI negotiation ends
+ok 1 - the summary is generated automatically when an AI-vs-AI negotiation ends
+  ---
+  duration_ms: 37.752447
+  type: 'test'
+  ...
+# Subtest: Resolution Quality Score: 0-100, four components with the documented weights
+ok 2 - Resolution Quality Score: 0-100, four components with the documented weights
+  ---
+  duration_ms: 41.913075
+  type: 'test'
+  ...
+# Subtest: score ordering: a direct, fast, balanced agreement beats a long mediated one, and both beat a breakdown
+ok 3 - score ordering: a direct, fast, balanced agreement beats a long mediated one, and both beat a breakdown
+  ---
+  duration_ms: 38.940755
+  type: 'test'
+  ...
+# Subtest: every agent gets strengths, weaknesses and personalised recommendations
+ok 4 - every agent gets strengths, weaknesses and personalised recommendations
+  ---
+  duration_ms: 47.253172
+  type: 'test'
+  ...
+# Subtest: practice mode: the summary describes the human and the AI and is created after the human's final move
+ok 5 - practice mode: the summary describes the human and the AI and is created after the human's final move
+  ---
+  duration_ms: 7.94279
+  type: 'test'
+  ...
+# Subtest: practice mode: an unreasonable human produces a No Agreement summary that names the cause
+ok 6 - practice mode: an unreasonable human produces a No Agreement summary that names the cause
+  ---
+  duration_ms: 20.272696
+  type: 'test'
+  ...
+# Subtest: the summary is created exactly once and the onFinish hook fires once
+ok 7 - the summary is created exactly once and the onFinish hook fires once
+  ---
+  duration_ms: 16.70859
+  type: 'test'
+  ...
+# Subtest: LLM narrative is used when valid and the rule-based narrative is the fallback
+ok 8 - LLM narrative is used when valid and the rule-based narrative is the fallback
+  ---
+  duration_ms: 14.154179
+  type: 'test'
+  ...
+# Subtest: generate() refuses to summarise a running negotiation; three-party sessions are supported
+ok 9 - generate() refuses to summarise a running negotiation; three-party sessions are supported
+  ---
+  duration_ms: 11.922986
+  type: 'test'
+  ...
+# Subtest: regression: a human who accepts a deal beyond their own limit gets 0% goal achievement (never negative) and a clear weakness
+ok 10 - regression: a human who accepts a deal beyond their own limit gets 0% goal achievement (never negative) and a clear weakness
+  ---
+  duration_ms: 4.38241
+  type: 'test'
+  ...
+# Subtest: regression: humans get no AI-personality advice and extended sessions are labelled
+ok 11 - regression: humans get no AI-personality advice and extended sessions are labelled
+  ---
+  duration_ms: 19.993919
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 353.847729

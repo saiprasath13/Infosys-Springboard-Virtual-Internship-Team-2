@@ -1,141 +1,104 @@
-# Negotiation Arena
+# Multi-Agent Negotiation Simulator
 
-> AI-powered multi-agent negotiation platform — Simulation Mode (AI vs AI) and Practice Mode (Human vs AI).
+AI agents negotiate on your behalf — or against you. Pick a scenario, give each agent a personality, then
+watch an AI-vs-AI negotiation in the **Negotiation Arena** or step in yourself in **Practice Mode**.
 
-## Live Demo
+**Scenarios:** Vendor Pricing · Job Offer · Project Budget Allocation
+**Personalities:** Aggressive · Collaborative · Risk-Averse
 
-[Open Negotiation Arena](https://negotiation-arena-17jj.onrender.com)
+## What is implemented (all tasks)
 
-## Features
-
-- **3 Prebuilt Scenarios**: Vendor Pricing, Job Offer, Project Budget
-- **AI vs AI Simulation**: Watch agents negotiate with personality-driven strategies
-- **Human vs AI Practice**: Participate as one of the negotiating parties
-- **AI Setup Assistant**: Describe any negotiation in natural language
-- **Persistent History**: Per-user conversation history with search, rename, and delete
-- **Outcome Reports**: Concession timelines, satisfaction scores, and key turning points
-- **Real-time Arena**: SSE-powered live negotiation workspace
-
-## Tech Stack
-
-| Layer | Technology |
+| Task | What you get |
 |---|---|
-| Frontend | React 18 + TypeScript + Vite + Tailwind CSS |
-| Backend | Python 3.11 + FastAPI + Pydantic v2 |
-| AI | LangGraph + LangChain + Groq (llama-3.3-70b) |
-| Database | PostgreSQL 15 + SQLAlchemy 2 + Alembic |
-| Auth | JWT (access + refresh) + bcrypt |
+| 1 · Scenario & agent configuration | 3 fully configured templates (roles, goals, objectives, constraints, numeric preferences), personality selection, server-side validation, review page, *Start Negotiation* |
+| 2 · Orchestrator + LLM reasoning | Turn/round management, full state & history, Gemini-powered reasoning with strict validation and a rule-based fallback, AI-vs-AI loop to a final outcome |
+| 3 · Counteroffer evaluation | Utility model, accept / counter / reject decisions, time- and behaviour-dependent concessions per personality, explanations for every move |
+| 4 · Arena, Practice Mode, deadlock | Live chat-style arena with stance indicators, metrics, convergence chart; human offer/counter/accept/reject interface; configurable deadlock detection with a 4-step resolution ladder |
+| 5 · Sentiment Tracking | Emotional state (Neutral · Interested · Confident · Frustrated · Disappointed) and negotiating stance of every participant per turn and per round, a live panel in the arena and a **Sentiment Journey Timeline** in the summary |
+| 6 · Post-Interaction Summary Agent | Generated automatically when a negotiation ends: outcome (Agreement / No Agreement), key events, **Resolution Quality Score** (0-100), strengths, weaknesses and personalised recommendations for every agent |
+| 7 · Performance Analytics (backend + dashboard) | Completed sessions are stored per user; `/api/analytics` returns agreement rates, goal achievement, concession patterns by round, efficiency, deadlock triggers, repeated failure patterns and session comparisons; the **Analytics** page charts all of it |
+| 8 · Settings & Reports | Clean auto-saving settings page (agent tone, negotiation defaults, deadlock thresholds, arena options, data) and a Reports page that stores every summary |
+| 9 · End-to-end testing | 115 automated tests plus a generated evidence report: [`docs/test-results/e2e-test-report.md`](docs/test-results/e2e-test-report.md) |
 
-## Quick Start
+Documentation: [`docs/TECHNICAL_DOCUMENTATION.md`](docs/TECHNICAL_DOCUMENTATION.md) ·
+Integration & team plan: [`docs/INTEGRATION_AND_TEAM_PLAN.md`](docs/INTEGRATION_AND_TEAM_PLAN.md) ·
+Demo script: [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) ·
+Test results: [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md) ·
+Transcripts: [`docs/transcripts`](docs/transcripts) · Screenshots: [`docs/screenshots`](docs/screenshots)
 
-### Prerequisites
-- Docker Desktop
-- Node.js 20+
-- Python 3.11+
-
-### 1. Clone and configure
-
-```bash
-git clone <repo>
-cd negotiation-arena
-cp .env.example .env
-# Edit .env — add your GROQ_API_KEY and change SECRET_KEY
+## Project structure
+```
+backend/
+  app.js, server.js         Express API, Firebase auth, optional Gemini
+  engine/                   scenarios, config, personalities, evaluator, orchestrator,
+                            reasoning (LLM), templates (fallback), deadlock, sessions,
+                            sentiment (tracking), summary (Post-Interaction Summary Agent),
+                            analytics + history (Performance Analytics), practice-bots (scripted humans)
+  llm/gemini.js             Gemini adapter
+  test/                     115 automated tests (incl. e2e.test.js through the HTTP API)
+  scripts/generate-reports.js   regenerates docs/test-results and docs/transcripts
+  scripts/generate-e2e-report.js  runs every test + 42 sessions and writes docs/test-results/e2e-test-report.md
+frontend/
+  src/App.jsx               shell, scenario/agent/review pages
+  src/Settings.jsx, Reports.jsx, Analytics.jsx   settings, saved reports, performance dashboard
+  src/Summary.jsx, SentimentTimeline.jsx         post-interaction summary + sentiment journey chart
+  src/preferences.js        saved user preferences
+  src/Arena.jsx + Arena.css negotiation arena + practice interface
+  src/api.js, format.js     API client, formatting helpers
+docs/                       documentation, test results, transcripts, screenshots
 ```
 
-### 2. Run with Docker Compose
+## Run it locally
 
-```bash
-docker compose up --build
-```
-
-App will be available at:
-- Frontend: http://localhost:5173
-- Backend API: http://localhost:8000
-- API Docs: http://localhost:8000/docs
-
-### 3. Run without Docker (development)
-
-**Backend:**
+### 1. Backend
 ```bash
 cd backend
-python -m venv venv
-venv\Scripts\activate   # Windows
-pip install -r requirements.txt
-alembic upgrade head
-uvicorn app.main:app --reload --port 8000
+npm install
+cp .env.example .env        # then edit .env
+npm start                   # http://localhost:5000
 ```
+`.env` values: `FIREBASE_PROJECT_ID`, `GOOGLE_APPLICATION_CREDENTIALS` (path to your service-account JSON),
+`FRONTEND_URL`, and optionally `GEMINI_API_KEY` / `GEMINI_MODEL`.
+**Without a Gemini key the app still works** — agents use the built-in rule-based reasoning engine
+(`GET /api/health` shows which engine is active).
 
-**Frontend:**
+### 2. Frontend
 ```bash
 cd frontend
 npm install
-npm run dev
+npm run dev                 # http://localhost:5173
 ```
+The API URL comes from `VITE_API_URL` (`frontend/.env.development` points to `http://localhost:5000`; production
+builds default to your deployed backend — set `VITE_API_URL` when building for another URL).
 
-## Environment Variables
-
-See `.env.example` for all required variables.
-
-Key variables:
-- `GROQ_API_KEY` — Your Groq API key (get one at https://console.groq.com)
-- `USE_MOCK_AGENTS=true` — Use deterministic mock agents (no API key required)
-- `SECRET_KEY` — Long random string for JWT signing
-
-## Mock Agent Mode
-
-Set `USE_MOCK_AGENTS=true` to run without a Groq API key. Mock agents use deterministic concession strategies and are clearly labelled in the UI.
-
-## Free deployment (Render + Neon)
-
-The root `Dockerfile` builds and serves the frontend and API together. The root `render.yaml` defines a free Render web service; Neon provides the external PostgreSQL database.
-
-1. Create a PostgreSQL project on [Neon's Free plan](https://neon.com/pricing). Choose the pooled connection string in Neon’s connection details.
-2. In Render, create a Blueprint from this GitHub repository and select the repository root. Render reads `render.yaml` and builds the Dockerfile.
-3. When prompted for `DATABASE_URL`, paste the Neon pooled connection string directly into Render’s secret field. Do not put it in source control or chat.
-4. Let Render generate `SECRET_KEY`. The blueprint selects production mode, disables SQLite fallback, enables mock agents, and configures `/health` as the health check.
-5. After deployment, open the Render service URL and verify `/health`.
-
-Both providers have free-tier quotas and service limits that can change. Render's free web service can spin down when idle, so its first request afterward may take longer. Stay on the Free plan and do not enable paid upgrades or add-ons if you need to keep the cost at $0. See [Render pricing](https://render.com/pricing) and [Render free instances](https://render.com/docs/free).
-
-Production startup intentionally refuses the development secret, SQLite fallback, or a non-PostgreSQL database URL. The application creates its SQLAlchemy tables when it starts.
-
-## Running Tests
-
+### Trying it without Firebase login (development only)
 ```bash
-# Backend
+cd backend  && npm run dev:local                       # AUTH_DISABLED=true
+cd frontend && VITE_DEV_BYPASS_AUTH=true npm run dev   # skips the login screen
+```
+These flags are ignored in production builds / `NODE_ENV=production`.
+
+## Tests
+```bash
 cd backend
-pytest tests/ -v
-
-# Frontend
-cd frontend
-npm run test
+npm test            # 115 tests
+npm run report      # re-runs every simulation and rewrites docs/test-results + docs/transcripts
+npm run report:e2e  # runs all tests + 42 sessions and writes the end-to-end evidence report
 ```
 
-## Project Structure
+## New API endpoints
+| Endpoint | Purpose |
+|---|---|
+| `GET /api/sessions/:id/summary` | Post-interaction summary (409 while the negotiation is still running) |
+| `GET /api/sessions/:id/sentiment` | Sentiment journey (AI opponent's numbers hidden in Practice Mode until the end) |
+| `GET /api/analytics?scenarioId=&mode=&origin=&limit=` | Aggregated performance metrics for the signed-in user |
+| `GET /api/analytics/sessions[/:id]` | Stored records of completed negotiations |
+| `POST /api/analytics/batch {count}` | Runs simulated sessions (AI vs AI and scripted-human Practice runs) to fill the dashboard for a demo |
+| `DELETE /api/analytics[?origin=batch]` | Clears the stored history |
 
-```
-negotiation-arena/
-├── backend/           # FastAPI application
-│   ├── app/
-│   │   ├── api/       # Route handlers
-│   │   ├── core/      # Config, security
-│   │   ├── db/        # Models, session
-│   │   ├── schemas/   # Pydantic schemas
-│   │   ├── services/  # Business logic
-│   │   ├── engine/    # Negotiation state machine
-│   │   └── agents/    # LangGraph AI agents
-│   └── tests/
-├── frontend/          # React application
-│   └── src/
-│       ├── components/
-│       ├── pages/
-│       ├── hooks/
-│       ├── store/
-│       └── api/
-├── docker-compose.yml
-└── .env.example
-```
+Completed negotiations are stored in `backend/data/history.json` (override with `HISTORY_FILE`; git-ignored).
 
-## License
-
-MIT
+## Deployment notes
+- Render's free tier has an ephemeral disk: `history.json` is lost on redeploy. Mount a persistent disk and point `HISTORY_FILE` at it if the analytics history must survive deployments.
+- Redeploy the backend (Render) with the new code; sessions are held in memory, so a restart ends running negotiations.
+- Never commit `.env` or the Firebase service-account JSON (they are git-ignored).
