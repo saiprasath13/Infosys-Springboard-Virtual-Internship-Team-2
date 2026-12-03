@@ -1,0 +1,17 @@
+node_modules/
+.env
+.env.*
+!.env.example
+backend/.env
+backend/firebase-service-account.json
+frontend/dist/
+backend/dist/
+*.log
+.DS_Store
+Thumbs.db
+backend/.json
+backend/firebase-service-account.json
+.idea/
+.vscode/
+firebase-service-account.json
+*service-account*.json
